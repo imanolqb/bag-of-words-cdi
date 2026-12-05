@@ -251,6 +251,19 @@ bullets(s, [
   "Un modelo preentrenado (SciBERT/SPECTER) podría separar mejor esos matices.",
 ], { x: 7.1, y: 2.1, w: 5.4, h: 4.3, fontSize: 15 });
 
+// ---------------------------------------------------------------- 11b. top-2 y ensamble
+s = pres.addSlide({ masterName: "CONTENIDO" });
+addTitle(s, "Recomendar dos revistas en lugar de una");
+stat(s, 0.6, 1.5, 3.8, strip(cifras.TopTwoSVM), "de los artículos de 2024 tienen su revista entre las dos primeras (SVM final)");
+stat(s, 4.75, 1.5, 3.8, strip(cifras.TopTwoNN), "top-2 en Neural Networks, la revista más difícil (F1 " + cifras.FNN + ")", HEX.accent2);
+stat(s, 8.9, 1.5, 3.8, cifras.EnsTest, "F1 macro del ensamble SVM + MLP (+" + cifras.EnsDelta + ", IC " + cifras.EnsCI + ")", HEX.dk2);
+bullets(s, [
+  "Un recomendador puede devolver una lista ordenada: con dos candidatas casi siempre acierta.",
+  "El ensamble mejora de forma pequeña pero demostrada a la SVM; no supera al MLP solo y exige mantener dos modelos.",
+  `Dar más peso a los años recientes no mejora 2024 (${cifras.DecayDelta}, IC ${cifras.DecayCI}).`,
+  "Todo elegido en validación (2023) y evaluado una sola vez en 2024.",
+], { x: 0.6, y: 3.8, w: 12.1, h: 2.8 });
+
 // ---------------------------------------------------------------- 12. lo que no funcionó
 s = pres.addSlide({ masterName: "CONTENIDO" });
 addTitle(s, "Lo que se probó y no mejoró");
@@ -259,7 +272,7 @@ const nope = [
   ["N-gramas de caracteres", "por debajo de los de palabras"],
   ["Conceptos como términos únicos", "peor que dividirlos en palabras"],
   ["Umbrales por clase", `+ pequeño, no significativo (${cifras.OffsetsTest})`],
-  ["Naive Bayes complementario", "por debajo de la SVM"],
+  ["Ponderar años recientes", `sin mejora en 2024 (${cifras.DecayTest})`],
   ["CNN y embeddings desde cero", `por debajo del TF-IDF (${cifras.CnnTest})`],
 ];
 nope.forEach(([a, b], i) => {
@@ -276,6 +289,7 @@ s.addText("Conclusiones", { placeholder: "title" });
 s.addText([
   { text: `Recomendado: TF-IDF + SVM lineal, F1 macro ${cifras.ClasTest} en artículos de 2024.`, options: { bullet: true, breakLine: true } },
   { text: `PyTorch: MLP sobre TF-IDF (${cifras.NeuTest}); más complejidad no fue mejor.`, options: { bullet: true, breakLine: true } },
+  { text: `Con dos revistas recomendadas, la correcta aparece en el ${strip(cifras.TopTwoSVM)} de los casos.`, options: { bullet: true, breakLine: true } },
   { text: "La partición temporal da una estimación más realista que la aleatoria.", options: { bullet: true, breakLine: true } },
   { text: "Futuro: modelo científico preentrenado, palabras clave de autor y varios años de prueba.", options: { bullet: true } },
 ], { placeholder: "body" });

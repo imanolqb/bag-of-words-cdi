@@ -1,0 +1,19 @@
+% Generado por src/make_report.py
+\begin{table}[htbp]
+\centering
+\small
+\caption{Experimentos adicionales en la prueba 2024. El acierto top-2 es la fracción de artículos cuya revista real está entre las dos primeras recomendadas. Decay y peso del ensamble elegidos en validación (2023).}
+\label{tab:extra}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{6cm}rrrrr}
+\toprule
+Modelo & F1 macro 2024 & Accuracy & Acierto top-2 & Top-2 en NN & Delta frente a la final (IC 95 \%) \\
+\midrule
+TF-IDF + LinearSVC (final) & 0,722 & 0,763 & 0,911 & 0,790 & -- \\
+TF-IDF + LinearSVC con ponderación temporal (decay 0,70) & 0,723 & 0,764 & 0,912 & 0,784 & 0,0008 [-0,0034; 0,0052] \\
+MLP sobre TF-IDF (PyTorch, semilla 0) & 0,727 & 0,767 & 0,917 & 0,805 & -- \\
+Ensamble SVM + MLP (peso SVM 0,50) & 0,728 & 0,767 & 0,916 & 0,804 & 0,0059 [0,0007; 0,0115] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

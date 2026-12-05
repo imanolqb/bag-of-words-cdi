@@ -332,6 +332,30 @@ def table_sensitivity():
     return a
 
 
+def table_extra():
+    """Experimentos adicionales (src/exp_extra.py): ponderación temporal, ensamble y top-2."""
+    path = RESULTS_DIR / "extra" / "results.json"
+    if not path.exists():
+        return None
+    r = json.load(open(path))
+    t = r["test"]
+    names = {"svm_final": "TF-IDF + LinearSVC (final)",
+             "svm_decay": f"TF-IDF + LinearSVC con ponderación temporal (decay {fmt(r['best_decay'], 2)})",
+             "mlp_seed0": "MLP sobre TF-IDF (PyTorch, semilla 0)",
+             "ensemble": f"Ensamble SVM + MLP (peso SVM {fmt(r['best_alpha'], 2)})"}
+    rows = []
+    for k, n in names.items():
+        d = t[k].get("diff_vs_svm_final")
+        rows.append({"Modelo": n, "F1 macro 2024": fmt(t[k]["macro_f1"]), "Accuracy": fmt(t[k]["accuracy"]),
+                     "Acierto top-2": fmt(t[k]["top2_accuracy"]),
+                     "Top-2 en NN": fmt(t[k]["top2_recall_by_class"]["2"]),
+                     "Delta frente a la final (IC 95 %)": f"{fmt(d['point'], 4)} [{fmt(d['low'], 4)}; {fmt(d['high'], 4)}]" if d else "--"})
+    latex_table(pd.DataFrame(rows), "extra.tex",
+                "Experimentos adicionales en la prueba 2024. El acierto top-2 es la fracción de artículos cuya revista real está entre las dos primeras recomendadas. Decay y peso del ensamble elegidos en validación (2023).",
+                "tab:extra", "p{6cm}rrrrr")
+    return r
+
+
 def write_cifras(c: dict):
     """Escribe macros LaTeX con todas las cifras citadas en el texto de la memoria."""
     lines = ["% Generado por src/make_report.py: no editar a mano."]
@@ -452,6 +476,19 @@ def main():
     if sens is not None:
         c["SensTest"] = fmt(sens.loc[FINAL_CLASSICAL, "macro_f1"])
         c["SensPR"] = fmt(sens.loc[FINAL_CLASSICAL, "f1_5"])
+    ex = table_extra()
+    if ex is not None:
+        t = ex["test"]
+        c.update({"BestDecay": fmt(ex["best_decay"], 2), "BestAlpha": fmt(ex["best_alpha"], 2),
+                  "DecayTest": fmt(t["svm_decay"]["macro_f1"]),
+                  "DecayDelta": fmt(t["svm_decay"]["diff_vs_svm_final"]["point"], 4),
+                  "DecayCI": f"[{fmt(t['svm_decay']['diff_vs_svm_final']['low'], 4)}; {fmt(t['svm_decay']['diff_vs_svm_final']['high'], 4)}]",
+                  "EnsTest": fmt(t["ensemble"]["macro_f1"]),
+                  "EnsDelta": fmt(t["ensemble"]["diff_vs_svm_final"]["point"], 4),
+                  "EnsCI": f"[{fmt(t['ensemble']['diff_vs_svm_final']['low'], 4)}; {fmt(t['ensemble']['diff_vs_svm_final']['high'], 4)}]",
+                  "TopTwoSVM": pct(t["svm_final"]["top2_accuracy"]), "TopTwoEns": pct(t["ensemble"]["top2_accuracy"]),
+                  "TopTwoNN": pct(t["svm_final"]["top2_recall_by_class"]["2"]),
+                  "TopTwoPR": pct(t["svm_final"]["top2_recall_by_class"]["5"])})
     write_cifras(c)
     print(comps.to_string()); print(drift.to_string())
     print(json.dumps(final_cmp, indent=1, default=float))

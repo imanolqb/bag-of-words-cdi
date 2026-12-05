@@ -44,7 +44,8 @@ Cifras generadas por `src/make_report.py` (`results/cifras.json`).
 
 El modelo clásico y el MLP neuronal rinden igual: la diferencia es -0,0045, con IC [-0,0126; 0,0041].
 Se recomienda el clásico porque es más simple, determinista e interpretable. Los errores se concentran
-entre NN, ESWA y PR.
+entre NN, ESWA y PR. Si se recomiendan dos revistas, la correcta está entre ellas en el 91,1 % de los artículos de 2024.
+Un ensamble SVM + MLP llega a 0,728 (+0,006 frente a la SVM; `src/exp_extra.py`).
 
 ## Reproducción
 
@@ -86,6 +87,7 @@ src/                     código actual
   exp_classical.py       experimentos scikit-learn
   exp_neural.py          experimentos PyTorch
   make_report.py         tablas LaTeX/CSV, figuras y análisis de errores
+  exp_extra.py           ponderación temporal, ensamble SVM+MLP y acierto top-2
   predict.py             recomendación para un artículo nuevo
   legacy/                scripts originales (punto de partida reproducido)
 results/                 métricas, predicciones, auditoría y errores (todo generado)
