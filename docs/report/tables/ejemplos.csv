@@ -1,0 +1,13 @@
+Real,Pred.,Título del artículo (prueba 2024),Términos que más empujan hacia la predicha
+ESWA,PR,Multi-stage ensemble with refinement for noisy labeled data classification,"generalization, label, iteratively, dnns, recognition, pattern recognition"
+ESWA,PR,A lightweight open-world pest image classifier using ResNet8-based matching network and NT-Xent loss function,"recognition, matching, image, loss, computer vision, vision"
+ESWA,PR,Combining transformers with CNN for multi-focus image fusion,"image, regions, recognition, visual, and local, pattern recognition"
+NN,PR,Convergence analysis of sparse TSK fuzzy systems based on spectral Dai-Yuan conjugate gradient and application to high-dimensional feature selection,"conjugate, recognition, feature, algorithm, computer vision, fuzzy systems"
+NN,PR,Asymmetric double networks mutual teaching for unsupervised person Re-identification,"pedestrian, person, re-identification, person re-identification, mutual, superior performance"
+NN,PR,Nonparametric tensor ring decomposition with scalable amortized inference,"decomposition, structures, statistics, gp, infer, to infer"
+ESWA,NN,Event-triggered learning-based robust tracking control for robotic manipulators with uncertain dynamics and non-zero equilibrium,"dynamics, control, event-triggered, optimal control, neural networks, neural"
+ESWA,NN,Cost effective transfer of reinforcement learning policies,"drl, adversarial, reinforcement learning, reinforcement, learning, drl-based"
+ESWA,NN,Adaptive stepsize estimation based accelerated gradient descent algorithm for fully complex-valued neural networks,"neural, neural networks, networks, gradient, training, intelligence artificial"
+NN,ESWA,An unsupervised multi-view contrastive learning framework with attention-based reranking strategy for entity alignment,"entities, attention-based, strategy, real-world, knowledge, of data"
+NN,ESWA,Improving few-shot relation extraction through semantics-guided learning,"instances, features of, utilizes, mining, results, prompt"
+NN,ESWA,M-DDC: MRI based demyelinative diseases classification with U-Net segmentation and convolutional network,"segmentation, diagnosis, convolutional, diseases, the proposed, classification"

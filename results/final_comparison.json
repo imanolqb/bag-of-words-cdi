@@ -1,0 +1,12 @@
+{
+  "classical": "tfidf_linsvm_bal_nostop",
+  "neural": "tfidf_mlp (semilla 0)",
+  "macro_f1_classical": 0.7222433965788364,
+  "macro_f1_neural_seed0": 0.7266977867418728,
+  "diff_classical_minus_neural": -0.0044543901630363925,
+  "ci95": {
+    "low": -0.012612834583047659,
+    "high": 0.004104224786235938,
+    "p_le_0": 0.85
+  }
+}

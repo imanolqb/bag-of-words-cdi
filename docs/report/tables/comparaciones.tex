@@ -1,0 +1,26 @@
+% Generado por src/make_report.py
+\begin{table}[htbp]
+\centering
+\small
+\caption{Diferencias pareadas de F1 macro (A $-$ B) sobre los mismos artículos. IC y probabilidad por bootstrap pareado.}
+\label{tab:comparaciones}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{6cm}rrrr}
+\toprule
+Comparación (A frente a B) & Delta val. 2023 & Delta prueba 2024 & IC 95 \% prueba & P(Delta<=0) \\
+\midrule
+Palabras clave: T+A+K frente a T+A & 0,0005 & 0,0086 & [-0,0001; 0,0171] & 0,03 \\
+Título: T+A frente a solo A & 0,0019 & 0,0033 & [-0,0027; 0,0090] & 0,12 \\
+Resumen: T+A frente a solo T & 0,0787 & 0,0696 & [0,0558; 0,0851] & 0,00 \\
+TF-IDF+SVM frente a BoW+NB (punto de partida) & 0,0231 & 0,0286 & [0,0162; 0,0418] & 0,00 \\
+Final frente a configuración original & 0,0097 & 0,0119 & [0,0038; 0,0217] & 0,01 \\
+Mantener stopwords frente a eliminarlas & 0,0031 & 0,0015 & [-0,0061; 0,0097] & 0,34 \\
+Pesos de clase: balanced frente a ninguno & 0,0018 & 0,0014 & [-0,0049; 0,0075] & 0,32 \\
+Stemming frente a sin stemming & -0,0015 & -0,0003 & [-0,0070; 0,0064] & 0,54 \\
+Conceptos como términos frente a texto & -0,0106 & -0,0096 & [-0,0187; -0,0010] & 0,98 \\
+Umbrales por clase frente a sin umbrales & 0,0015 & 0,0026 & [-0,0010; 0,0068] & 0,10 \\
+SVM lineal frente a regresión logística & 0,0005 & 0,0049 & [-0,0010; 0,0113] & 0,05 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

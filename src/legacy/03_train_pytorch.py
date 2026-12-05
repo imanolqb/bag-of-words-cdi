@@ -23,6 +23,8 @@ import torch
 from torch import nn
 from torch.utils.data import Dataset, DataLoader
 
+ROOT = Path(__file__).resolve().parents[2]
+
 
 # In[3]:
 
@@ -44,7 +46,7 @@ device
 # In[5]:
 
 
-df = pd.read_csv(Path("../data/processed/dataset.csv"))
+df = pd.read_csv(ROOT / "data" / "processed" / "dataset.csv")
 df["journal_id"] = df["journal_id"].astype(int)
 df["text"] = df["text"].fillna("").astype(str)
 
@@ -245,9 +247,9 @@ print("Confusion matrix:\n", cm)
 # In[11]:
 
 
-OUT_DIR = Path("../reports/pytorch")
+OUT_DIR = ROOT / "results" / "legacy" / "pytorch"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-MODELS_DIR = Path("../models/pytorch")
+MODELS_DIR = ROOT / "results" / "legacy" / "models" / "pytorch"
 MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Guardar métricas

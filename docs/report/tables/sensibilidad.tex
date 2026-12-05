@@ -1,0 +1,20 @@
+% Generado por src/make_report.py
+\begin{table}[htbp]
+\centering
+\small
+\caption{Análisis de sensibilidad en la prueba 2024: corpus estricto frente a las carpetas tal como se entregaron (la revista 5 incluye Pattern Recognition Letters).}
+\label{tab:sensibilidad}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{6.3cm}rrrr}
+\toprule
+Configuración & F1 macro estricto & F1 macro tal cual & F1 PR estricto & F1 PR tal cual \\
+\midrule
+BoW (conteos, unigramas) + MultinomialNB & 0,694 & 0,685 & 0,528 & 0,546 \\
+Original: TF-IDF 1-2g (sin sublinear) + LinearSVC C=1 & 0,710 & 0,711 & 0,563 & 0,592 \\
+TF-IDF 1-2g + Regresión logística (balanced) & 0,716 & 0,713 & 0,565 & 0,587 \\
+TF-IDF 1-2g sin eliminar stopwords + LinearSVC (balanced) & 0,722 & 0,719 & 0,571 & 0,604 \\
+Campos TA: TF-IDF 1-2g + LinearSVC (balanced) & 0,712 & 0,714 & 0,561 & 0,585 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

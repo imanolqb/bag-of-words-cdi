@@ -74,3 +74,12 @@ desktop.ini
 # Outputs (comentados para permitir subir)
 # docs/pytorch/errors.csv
 # docs/sklearn/errors_best_model.csv
+
+# Node (generador de la presentación)
+node_modules/
+package-lock.json
+# Salidas regenerables de los scripts originales
+results/legacy/
+*.fdb_latexmk
+*.fls
+models/neural_*.pt

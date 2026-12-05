@@ -1,0 +1,5 @@
+Protocolo,Entrenamiento,Prueba,F1 macro,Accuracy
+"A0 original: dataset.csv del repo, aleatoria 80/20",13974,3494,"0,767","0,782"
+"A carpetas tal cual (limpias), aleatoria 80/20",13968,3492,"0,758","0,775"
+"B corpus estricto, aleatoria 80/20",12680,3171,"0,764","0,804"
+"C corpus estricto, temporal (2020-2023 -> 2024)",10840,5011,"0,713","0,764"

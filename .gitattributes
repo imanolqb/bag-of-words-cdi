@@ -1,6 +1,11 @@
+# Datos y modelos en Git LFS. Los resultados (results/, tablas) quedan como texto normal.
+data/** filter=lfs diff=lfs merge=lfs -text
 models/** filter=lfs diff=lfs merge=lfs -text
+docs/legacy/**/*.csv filter=lfs diff=lfs merge=lfs -text
+docs/legacy/**/*.json filter=lfs diff=lfs merge=lfs -text
 *.pt filter=lfs diff=lfs merge=lfs -text
 *.pth filter=lfs diff=lfs merge=lfs -text
 *.joblib filter=lfs diff=lfs merge=lfs -text
-*.csv filter=lfs diff=lfs merge=lfs -text
-*.json filter=lfs diff=lfs merge=lfs -text
+# Ficheros nuevos fuera de LFS (el proxy de esta sesión no permite subir objetos LFS):
+data/processed/corpus.csv.gz !filter !diff !merge binary
+models/classical_*.joblib !filter !diff !merge binary
