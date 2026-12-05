@@ -24,5 +24,7 @@ run neural_test src/exp_neural.py --stage test
 # 5. Análisis de sensibilidad: carpetas tal como se entregaron
 run classical_val_as_supplied src/exp_classical.py --stage val --corpus as_supplied
 run classical_test_as_supplied src/exp_classical.py --stage test --corpus as_supplied
-# 6. Tablas, figuras y análisis de errores; memoria y presentación
+# 6. Experimentos adicionales: ponderación temporal, ensamble y top-2
+run exp_extra src/exp_extra.py
+# 7. Tablas, figuras y análisis de errores; memoria y presentación
 run make_report src/make_report.py

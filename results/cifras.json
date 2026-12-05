@@ -84,5 +84,17 @@
   "PairDN": 168,
   "PairDPct": "23,7~\\%",
   "SensTest": "0,719",
-  "SensPR": "0,604"
+  "SensPR": "0,604",
+  "BestDecay": "0,70",
+  "BestAlpha": "0,50",
+  "DecayTest": "0,723",
+  "DecayDelta": "0,0008",
+  "DecayCI": "[-0,0034; 0,0052]",
+  "EnsTest": "0,728",
+  "EnsDelta": "0,0059",
+  "EnsCI": "[0,0007; 0,0115]",
+  "TopTwoSVM": "91,1~\\%",
+  "TopTwoEns": "91,6~\\%",
+  "TopTwoNN": "79,0~\\%",
+  "TopTwoPR": "92,6~\\%"
 }

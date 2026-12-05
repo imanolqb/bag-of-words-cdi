@@ -1,0 +1,118 @@
+                       Comparación (A frente a B) Delta val. 2023 Delta prueba 2024      IC 95 % prueba P(Delta<=0)
+0              Palabras clave: T+A+K frente a T+A          0,0005            0,0086   [-0,0001; 0,0171]        0,03
+1                     Título: T+A frente a solo A          0,0019            0,0033   [-0,0027; 0,0090]        0,12
+2                    Resumen: T+A frente a solo T          0,0787            0,0696    [0,0558; 0,0851]        0,00
+3   TF-IDF+SVM frente a BoW+NB (punto de partida)          0,0231            0,0286    [0,0162; 0,0418]        0,00
+4           Final frente a configuración original          0,0097            0,0119    [0,0038; 0,0217]        0,01
+5         Mantener stopwords frente a eliminarlas          0,0031            0,0015   [-0,0061; 0,0097]        0,34
+6       Pesos de clase: balanced frente a ninguno          0,0018            0,0014   [-0,0049; 0,0075]        0,32
+7                  Stemming frente a sin stemming         -0,0015           -0,0003   [-0,0070; 0,0064]        0,54
+8          Conceptos como términos frente a texto         -0,0106           -0,0096  [-0,0187; -0,0010]        0,98
+9        Umbrales por clase frente a sin umbrales          0,0015            0,0026   [-0,0010; 0,0068]        0,10
+10        SVM lineal frente a regresión logística          0,0005            0,0049   [-0,0010; 0,0113]        0,05
+  Entrenamiento  Evaluación     n F1 macro Accuracy F1 1 AE F1 2 NN F1 3 ESWA F1 5 PR
+0     2020-2022        2023  3551    0,763    0,783   0,981   0,565     0,868   0,638
+1     2020-2022        2024  5011    0,709    0,747   0,935   0,502     0,850   0,549
+{
+ "classical": "tfidf_linsvm_bal_nostop",
+ "neural": "tfidf_mlp (semilla 0)",
+ "macro_f1_classical": 0.7222433965788364,
+ "macro_f1_neural_seed0": 0.7266977867418728,
+ "diff_classical_minus_neural": -0.0044543901630363925,
+ "ci95": {
+  "low": -0.012612834583047659,
+  "high": 0.004104224786235938,
+  "p_le_0": 0.85
+ }
+}
+[(3, 5, 412, np.float64(0.12309530923214819)), (2, 5, 213, np.float64(0.3004231311706629)), (3, 2, 169, np.float64(0.05049297878697341)), (2, 3, 168, np.float64(0.23695345557122707)), (5, 3, 128, np.float64(0.16842105263157894))]
+{
+"AE": [
+"were",
+"participants",
+"engineering",
+"was",
+"medicine",
+"safety",
+"design",
+"factors",
+"workload",
+"experience",
+"comfort",
+"ergonomics",
+"resilience",
+"applied psychology",
+"discomfort",
+"human factors",
+"physical",
+"cognitive",
+"study",
+"systems engineering"
+],
+"NN": [
+"neural",
+"neural networks",
+"networks",
+"neurodynamic",
+"learning",
+"neurons",
+"brain",
+"intelligence artificial",
+"neuroscience",
+"multi-view",
+"training",
+"artificial neural",
+"synchronization",
+"class of",
+"network",
+"neural network",
+"theoretical",
+"representations",
+"encoder decoder",
+"motor"
+],
+"ESWA": [
+"using",
+"fuzzy",
+"expert",
+"intelligent",
+"mining",
+"automatic",
+"detection",
+"real-time",
+"machine",
+"hybrid",
+"recommendation",
+"the proposed",
+"diagnosis",
+"index",
+"proposed",
+"machine learning",
+"traffic",
+"data mining",
+"forecasting",
+"obtained"
+],
+"PR": [
+"recognition",
+"pattern recognition",
+"recognition psychology",
+"pattern",
+"state-of-the-art performance",
+"computer vision",
+"we propose",
+"image",
+"vision",
+"propose",
+"state-of-the-art",
+"video",
+"biometrics",
+"explainable",
+"benchmarks",
+"mathematics",
+"covid-19",
+"we",
+"statistics",
+"usually"
+]
+}

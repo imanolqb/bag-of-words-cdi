@@ -1,0 +1,60 @@
+Training logreg...
+
+=== logreg ===
+              precision    recall  f1-score   support
+
+           1       0.99      0.86      0.92       217
+           2       0.78      0.42      0.55       466
+           3       0.79      0.90      0.84      1918
+           5       0.67      0.65      0.66       893
+
+    accuracy                           0.77      3494
+   macro avg       0.81      0.71      0.74      3494
+weighted avg       0.77      0.77      0.76      3494
+
+Confusion matrix:
+ [[ 187    0   29    1]
+ [   0  197  152  117]
+ [   2   20 1729  167]
+ [   0   37  274  582]]
+Training linear_svm...
+
+=== linear_svm ===
+              precision    recall  f1-score   support
+
+           1       0.97      0.95      0.96       217
+           2       0.72      0.49      0.58       466
+           3       0.82      0.88      0.85      1918
+           5       0.67      0.67      0.67       893
+
+    accuracy                           0.78      3494
+   macro avg       0.79      0.75      0.77      3494
+weighted avg       0.78      0.78      0.78      3494
+
+Confusion matrix:
+ [[ 207    0    8    2]
+ [   0  229  124  113]
+ [   5   39 1693  181]
+ [   1   52  238  602]]
+Training mnb...
+
+=== mnb ===
+              precision    recall  f1-score   support
+
+           1       1.00      0.08      0.15       217
+           2       0.94      0.03      0.06       466
+           3       0.57      0.99      0.72      1918
+           5       0.80      0.10      0.18       893
+
+    accuracy                           0.58      3494
+   macro avg       0.83      0.30      0.28      3494
+weighted avg       0.70      0.58      0.46      3494
+
+Confusion matrix:
+ [[  17    0  200    0]
+ [   0   15  440   11]
+ [   0    1 1905   12]
+ [   0    0  801   92]]
+Best model: linear_svm macro F1: 0.7670695258973192
+Saved: /home/user/bag-of-words-cdi/results/legacy/models/sklearn/best_model_linear_svm.joblib
+Errors saved: /home/user/bag-of-words-cdi/results/legacy/sklearn/errors_best_model.csv

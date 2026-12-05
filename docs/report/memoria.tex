@@ -47,7 +47,7 @@ El trabajo parte de una versión anterior cuyos resultados se han reproducido. A
 
 Se diseñó una evaluación que simula el uso real. Los modelos se entrenan con 2020--2022, se seleccionan con 2023 y se evalúan una sola vez con los artículos de 2024. Con la misma configuración, este protocolo rebaja el F1 macro de \cifraProtB{} (partición aleatoria) a \cifraProtC{}, lo que indica que la partición aleatoria sobrestimaba el rendimiento ante artículos nuevos.
 
-En la aproximación clásica, el modelo final es TF-IDF con unigramas y bigramas y una SVM lineal con pesos de clase. Obtiene un F1 macro de \cifraClasTest{} en 2024, con un intervalo de confianza al 95~\% de [\cifraClasTestLow; \cifraClasTestHigh]. El punto de partida Bag of Words con Naive Bayes multinomial obtiene \cifraBowTest{}. En la aproximación conexionista, el mejor modelo en PyTorch es un perceptrón multicapa sobre TF-IDF, con \cifraNeuTest{} $\pm$ \cifraNeuTestStd{}. Las redes entrenadas desde cero sobre secuencias de palabras (CNN, fastText, \textit{mean pooling}) quedan por debajo.
+En la aproximación clásica, el modelo final es TF-IDF con unigramas y bigramas y una SVM lineal con pesos de clase. Obtiene un F1 macro de \cifraClasTest{} en 2024, con un intervalo de confianza al 95~\% de [\cifraClasTestLow; \cifraClasTestHigh]. El punto de partida Bag of Words con Naive Bayes multinomial obtiene \cifraBowTest{}. En la aproximación conexionista, el mejor modelo en PyTorch es un perceptrón multicapa sobre TF-IDF, con \cifraNeuTest{} $\pm$ \cifraNeuTestStd{}. Las redes entrenadas desde cero sobre secuencias de palabras (CNN, fastText, \textit{mean pooling}) quedan por debajo. Un ensamble de ambos alcanza \cifraEnsTest{}. Si se recomiendan dos revistas, la correcta está entre ellas en el \cifraTopTwoSVM{} de los casos.
 
 Los errores se concentran entre \textit{Neural Networks}, \textit{Expert Systems with Applications} y \textit{Pattern Recognition}. Las tres revistas comparten vocabulario de aprendizaje automático. El análisis de ejemplos concretos sugiere que una parte de esos errores procede de un solapamiento temático real, que el texto por sí solo no puede resolver.
 \end{abstract}
@@ -392,6 +392,18 @@ Otras explicaciones son hipótesis que este trabajo no ha comprobado:
 
 En consecuencia, para estas tres revistas el sistema es más útil como lista ordenada de candidatas que como respuesta única.
 
+\subsection{Experimentos adicionales: ponderación temporal, ensamble y recomendación top-2}\label{sec:extra}
+
+Tras la primera versión se probaron tres ideas más (\texttt{src/exp\_extra.py}). Como en el resto del trabajo, sus parámetros se eligieron en validación (2023) y se evaluaron una sola vez en 2024 (tabla~\ref{tab:extra}).
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Ponderación temporal.} Para atacar la deriva, cada artículo de entrenamiento pesa $\delta^{\,a_{\max}-a}$, donde $a$ es su año y $a_{\max}$ el más reciente del entrenamiento. El mejor valor en validación fue $\delta=\cifraBestDecay{}$. En la prueba obtiene \cifraDecayTest{}, una diferencia de \cifraDecayDelta{} con intervalo \cifraDecayCI{} frente a la SVM final. No hay mejora demostrada.
+	\item \textbf{Ensamble.} Se promedian las puntuaciones estandarizadas de la SVM y del MLP sobre TF-IDF, con el peso elegido en validación. Obtiene \cifraEnsTest{} en 2024, una mejora de \cifraEnsDelta{} con intervalo \cifraEnsCI{}. La mejora está demostrada, pero es pequeña. Además, el ensamble no supera al MLP solo, y a cambio exige entrenar y mantener dos modelos.
+	\item \textbf{Recomendación de dos revistas.} Un recomendador puede ofrecer una lista ordenada en lugar de una única revista. La revista real está entre las dos primeras recomendadas en el \cifraTopTwoSVM{} de los artículos de 2024 con la SVM final, y en el \cifraTopTwoEns{} con el ensamble. En \textit{Neural Networks}, la revista más difícil, la SVM acierta en primera opción menos de la mitad de las veces, pero la incluye entre las dos primeras en el \cifraTopTwoNN{} de los casos.
+\end{itemize}
+
+\input{tables/extra.tex}
+
 %=====================================================================
 \section{Discusión}
 %=====================================================================
@@ -406,6 +418,7 @@ Se recogen aquí porque también delimitan las conclusiones:
 	\item \textbf{N-gramas de caracteres.} Rinden algo por debajo de los de palabras y multiplican el tamaño del vocabulario.
 	\item \textbf{Conceptos como términos únicos.} Tratar cada concepto como una unidad empeoró el resultado frente a dividirlo en palabras. Al dividirlo, términos como \textit{pattern} o \textit{recognition} refuerzan las mismas palabras del resumen.
 	\item \textbf{Umbrales por clase.} Mejoran ligeramente el F1 macro, pero la ganancia no es significativa y añaden complejidad.
+	\item \textbf{Ponderación temporal.} Dar más peso a los años recientes no mejoró la prueba de 2024 (sección~\ref{sec:extra}). La deriva no se corrige solo reponderando los datos antiguos.
 	\item \textbf{Redes con embeddings desde cero.} La CNN, fastText y \textit{mean pooling} quedaron por debajo del TF-IDF lineal. Un modelo más complejo no es mejor cuando el corpus es pequeño y no se dispone de preentrenamiento.
 \end{itemize}
 
@@ -428,7 +441,7 @@ Se recogen aquí porque también delimitan las conclusiones:
 	\item El modelo recomendado es TF-IDF (1--2 gramas) con una SVM lineal con pesos de clase. Obtiene un F1 macro de \cifraClasTest{} en 2024, \cifraBowDelta{} puntos por encima de la bolsa de palabras con Naive Bayes (intervalo \cifraBowCI{}).
 	\item El resumen es el campo más informativo.
 	\item En PyTorch, el mejor modelo es un MLP sobre TF-IDF (\cifraNeuTest{}). Rinde igual que el modelo clásico: la diferencia es de \cifraClasMinusNeu{} con intervalo \cifraClasMinusNeuCI{}. Se recomienda el clásico porque es más simple, determinista e interpretable. Las redes entrenadas desde cero sobre secuencias de palabras rinden menos.
-	\item Los errores se concentran entre \textit{Neural Networks}, \textit{Expert Systems with Applications} y \textit{Pattern Recognition}, que comparten vocabulario. La recomendación debería presentarse como una lista ordenada de revistas y no como una única respuesta.
+	\item Los errores se concentran entre \textit{Neural Networks}, \textit{Expert Systems with Applications} y \textit{Pattern Recognition}, que comparten vocabulario. Por eso la recomendación debería presentarse como una lista ordenada: con dos revistas, la correcta aparece en el \cifraTopTwoSVM{} de los casos.
 \end{enumerate}
 
 Como trabajo futuro se proponen cuatro líneas:

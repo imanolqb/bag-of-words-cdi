@@ -1,0 +1,18 @@
+[test] corpus=strict train=10840 test=5011
+  bow_mnb                      C=0.003  macroF1=0.6936 acc=0.7198
+  bow_logreg                   C=0.03   macroF1=0.6914 acc=0.7168
+  legacy_tfidf_linsvm          C=1.0    macroF1=0.7104 acc=0.7627
+  tfidf_cnb                    C=0.3    macroF1=0.6788 acc=0.7442
+  tfidf_logreg                 C=100.0  macroF1=0.7158 acc=0.7565
+  tfidf_linsvm                 C=3.0    macroF1=0.7193 acc=0.7683
+  tfidf_linsvm_bal             C=1.0    macroF1=0.7207 acc=0.7609
+  tfidf_linsvm_bal_nostop      C=1.0    macroF1=0.7222 acc=0.7627
+  tfidf_linsvm_bal_nostop_offsets C=1.0    macroF1=0.7249 acc=0.7627
+  tfidf_linsvm_bal_stem        C=1.0    macroF1=0.7204 acc=0.7619
+  tfidf_char_linsvm_bal        C=0.3    macroF1=0.7102 acc=0.7446
+  tfidf_linsvm_bal_concepts    C=0.3    macroF1=0.7111 acc=0.7509
+  fields_T                     C=0.3    macroF1=0.6426 acc=0.6993
+  fields_A                     C=0.3    macroF1=0.7088 acc=0.7474
+  fields_K                     C=0.3    macroF1=0.6283 acc=0.6837
+  fields_TA                    C=0.3    macroF1=0.7121 acc=0.7501
+  fields_TA_logreg             C=100.0  macroF1=0.7164 acc=0.7571
