@@ -1,102 +1,101 @@
-# Bag of Words - Text Classification Project
+# Recomendador de revistas científicas
 
-Classification of scientific articles using classical Machine Learning approaches (Bag of Words with TF-IDF) and Deep Learning with PyTorch.
+Trabajo de curso de **Ciencia de Datos en Ingeniería** (Máster SIANI, ULPGC, 2025/26).
+A partir del título, el resumen y las palabras clave de un artículo, el sistema recomienda
+una de cuatro revistas de Elsevier:
 
-## 📋 Project Description
+| Id | Revista | Abrev. |
+|---|---|---|
+| 1 | Applied Ergonomics | AE |
+| 2 | Neural Networks | NN |
+| 3 | Expert Systems with Applications | ESWA |
+| 5 | Pattern Recognition | PR |
 
-This project implements text classification to predict which journal a scientific article belongs to based on its content. Two main approaches are compared:
+El corpus abarca los artículos publicados entre 2020 y 2024. Se comparan dos aproximaciones:
+una **clásica** con scikit-learn (Bag of Words / TF-IDF y clasificadores lineales) y otra
+**conexionista** con PyTorch.
 
-- **Classical ML**: TF-IDF vectorization + sklearn classifiers (Logistic Regression, Linear SVM, Naive Bayes, SVC)
-- **Deep Learning**: PyTorch neural networks with mean pooling
+## Protocolo de evaluación
 
-## 🗂️ Project Structure
+* **Corpus estricto**: se usan solo los artículos cuyo DOI pertenece a la revista. La carpeta 5
+  incluía 1 574 artículos de *Pattern Recognition Letters*; también había capítulos de libro y
+  artículos de *ESWA: X*. Todo ello se excluye del corpus principal y se conserva para un
+  análisis de sensibilidad (`--corpus as_supplied`).
+* **Partición temporal**: se entrena con 2020–2022 y se selecciona con 2023. Después se reentrena
+  con 2020–2023 y se evalúa **una sola vez** en 2024, que simula la llegada de artículos nuevos.
+* El vocabulario, los pesos TF-IDF y cualquier ajuste se calculan solo con el entrenamiento.
+* Se eliminan los DOI duplicados. Además, se retira de la evaluación cualquier artículo cuyo
+  título o resumen ya aparezca en el entrenamiento.
+* La métrica principal es el **F1 macro**. También se dan resultados por revista, matrices de
+  confusión e intervalos por bootstrap pareado sobre los mismos artículos.
 
-```
-TrabajoDeCurso/
-├── data/
-│   ├── raw/              # Original JSON files by journal
-│   └── processed/        # Processed CSV dataset
-├── notebooks/
-│   ├── 01_build_dataset.ipynb          # Data preprocessing
-│   ├── 02_train_sklearn.ipynb          # Classical ML models
-│   ├── 03_train_pytorch.ipynb          # Deep Learning models
-│   └── 04_models_comparison.ipynb      # Model comparison
-├── src/                  # Python scripts (notebook equivalents)
-├── models/               # Trained models (.joblib, .pt)
-├── docs/                 # Results and LaTeX report
-└── requirements.txt      # Python dependencies
-```
+## Resultados principales (prueba 2024, corpus estricto)
 
-## 🎯 Objectives
+Cifras generadas por `src/make_report.py` (`results/cifras.json`).
 
-1. Compare classical ML vs. Deep Learning approaches for text classification
-2. Analyze the impact of class imbalance handling techniques:
-   - `class_weight='balanced'`
-   - SMOTE (Synthetic Minority Over-sampling Technique)
-   - Hybrid approach (SMOTE + class_weight)
-3. Evaluate models using Macro F1-score (appropriate for imbalanced datasets)
+| Modelo | F1 macro 2024 |
+|---|---|
+| Original (TF-IDF + LinearSVC) con partición aleatoria 80/20 | 0,767 (no comparable: otro protocolo) |
+| Misma configuración original, partición temporal | 0,713 |
+| Bag of Words + MultinomialNB (punto de partida) | 0,694 |
+| **TF-IDF 1–2g + LinearSVC balanced (modelo final)** | **0,722** (IC 95 % [0,708; 0,736]) |
+| PyTorch: MLP sobre TF-IDF (media de 3 semillas) | 0,725 ± 0,002 |
+| PyTorch: CNN 1D desde cero | 0,649 |
 
-## 🚀 Getting Started
+El modelo clásico y el MLP neuronal rinden igual: la diferencia es -0,0045, con IC [-0,0126; 0,0041].
+Se recomienda el clásico porque es más simple, determinista e interpretable. Los errores se concentran
+entre NN, ESWA y PR.
 
-### Prerequisites
-
-- Python 3.8+
-- Jupyter Notebook
-- CUDA (optional, for GPU acceleration with PyTorch)
-
-### Installation
+## Reproducción
 
 ```bash
-# Clone the repository
-git clone https://github.com/imanolqb/bag-of-words-cdi.git
-cd bag-of-words-cdi
-
-# Install dependencies
+git lfs install && git lfs pull        # descarga data/raw y los modelos
+python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
+./run_all.sh                           # ~2 h en CPU; deja los logs en results/logs/
 ```
 
-### Usage
+Pasos sueltos:
 
-Run the notebooks in order:
+```bash
+python src/build_corpus.py                              # corpus + auditoría (results/audit)
+python src/exp_protocol.py                              # efecto del protocolo
+python src/exp_classical.py --stage val                 # selección (2023)
+python src/exp_classical.py --stage test --save-model tfidf_linsvm_bal_nostop
+python src/exp_neural.py --stage val                    # PyTorch, early stopping en 2023
+python src/exp_neural.py --stage test                   # PyTorch, prueba 2024
+python src/make_report.py                               # tablas, figuras y errores
+python src/predict.py --title "..." --abstract "..." --keywords "a; b"
+cd docs/report && latexmk -pdf memoria.tex              # memoria (usa tables/ y figures/)
+npm install pptxgenjs && node docs/presentacion/build_deck.js   # presentación
+```
 
-1. **01_build_dataset.ipynb**: Load and process JSON files into unified CSV
-2. **02_train_sklearn.ipynb**: Train classical ML models
-3. **03_train_pytorch.ipynb**: Train Deep Learning models
-4. **04_models_comparison.ipynb**: Compare all approaches
-   
-## 🛠️ Technologies
+Los logs de las ejecuciones que generaron los resultados actuales están en `results/logs/`.
 
-- **Data Processing**: pandas, numpy
-- **Classical ML**: scikit-learn, imbalanced-learn
-- **Deep Learning**: PyTorch
-- **Visualization**: matplotlib, seaborn
-- **Documentation**: Jupyter Notebook, LaTeX
+## Estructura
 
-## 📝 Class Imbalance Handling
+```
+data/raw/                JSON originales por revista y año (Git LFS)
+data/processed/          corpus.csv.gz (nuevo, con motivo de exclusión) y dataset.csv (original)
+src/                     código actual
+  common.py              rutas, particiones, métricas, bootstrap
+  build_corpus.py        limpieza, deduplicación y auditoría
+  features.py            BoW, TF-IDF, stemming y conceptos como términos
+  offsets.py             umbrales por clase ajustados por validación cruzada interna
+  exp_protocol.py        misma configuración bajo distintos protocolos
+  exp_classical.py       experimentos scikit-learn
+  exp_neural.py          experimentos PyTorch
+  make_report.py         tablas LaTeX/CSV, figuras y análisis de errores
+  predict.py             recomendación para un artículo nuevo
+  legacy/                scripts originales (punto de partida reproducido)
+results/                 métricas, predicciones, auditoría y errores (todo generado)
+models/                  modelos finales; models/legacy contiene los originales
+docs/report/             memoria (LaTeX + PDF), tablas y figuras generadas
+docs/presentacion/       presentación PowerPoint de la defensa
+docs/legacy/             memoria y resultados del trabajo original
+notebooks/legacy/        notebooks originales
+```
 
-The dataset shows significant class imbalance:
+## Autor
 
-- Journal 1: 866 articles
-- Journal 2: 1,865 articles
-- Journal 3: 7,671 articles
-- Journal 5: 3,572 articles
-
-Techniques implemented:
-- ✅ `class_weight='balanced'`
-- ✅ SMOTE oversampling
-- ✅ Hybrid (SMOTE + class_weight)
-- ✅ Macro F1-score evaluation
-
-## 📄 License
-
-This project is part of an academic assignment for the Master's program at ULPGC.
-
-## 👤 Author
-
-**Imanol**
-- GitHub: [@imanolqb](https://github.com/imanolqb)
-
-## 🙏 Acknowledgments
-
-- Master SIANI - Universidad de Las Palmas de Gran Canaria
-- Course: Clasificación y Detección de Imágenes (CDI)
+Imanol Benito Quintero Bermúdez ([@imanolqb](https://github.com/imanolqb))

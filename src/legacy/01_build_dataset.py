@@ -77,7 +77,7 @@ def main():
 
     # Make paths relative to the project root (parent of `src`) when given as
     # relative paths so the script works when run from the `src` folder.
-    script_root = Path(__file__).resolve().parent.parent
+    script_root = Path(__file__).resolve().parents[2]
 
     raw_dir = Path(args.raw_dir)
     if not raw_dir.is_absolute():

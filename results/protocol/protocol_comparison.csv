@@ -1,0 +1,5 @@
+protocol,n_train,n_test,macro_f1,accuracy
+"A0 original: dataset.csv del repo, aleatoria 80/20",13974,3494,0.7670695258973192,0.7816256439610761
+"A carpetas tal cual (limpias), aleatoria 80/20",13968,3492,0.7584628972778636,0.7754868270332188
+"B corpus estricto, aleatoria 80/20",12680,3171,0.7636087261037132,0.803847366761274
+"C corpus estricto, temporal (2020-2023 -> 2024)",10840,5011,0.7125730476842767,0.7641189383356616

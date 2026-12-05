@@ -14,13 +14,15 @@ from sklearn.naive_bayes import MultinomialNB
 
 import joblib
 
+ROOT = Path(__file__).resolve().parents[2]
+
 
 def macro_f1(res):
     return res["report"]["macro avg"]["f1-score"]
 
 
 def main():
-    DATASET_PATH = Path("../data/processed/dataset.csv")
+    DATASET_PATH = ROOT / "data" / "processed" / "dataset.csv"
     df = pd.read_csv(DATASET_PATH)
 
     # Asegurar tipos
@@ -81,13 +83,13 @@ def main():
 
     print("Best model:", best_name, "macro F1:", macro_f1(results[best_name]))
 
-    MODELS_DIR = Path("../models/sklearn")
+    MODELS_DIR = ROOT / "results" / "legacy" / "models" / "sklearn"
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
     joblib.dump(best, MODELS_DIR / f"best_model_{best_name}.joblib")
     print("Saved:", MODELS_DIR / f"best_model_{best_name}.joblib")
 
-    OUT_DIR = Path("../reports/sklearn")
+    OUT_DIR = ROOT / "results" / "legacy" / "sklearn"
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # Guardar métricas (JSON)

@@ -1,0 +1,6 @@
+Modelo,Épocas,F1 macro val. 2023,F1 macro prueba 2024,Accuracy prueba
+Réplica del original: embedding 128 + media + MLP (sin pesos de clase),7,"0,738 ± 0,004","0,699 ± 0,004","0,753"
+Embedding 128 + media + MLP (pérdida ponderada por clase),9,"0,724 ± 0,003","0,676 ± 0,015","0,709"
+Estilo fastText: uni+bigramas (hashing) + media + lineal (ponderada),10,"0,746 ± 0,003","0,704 ± 0,002","0,748"
+"CNN 1D (filtros 3/4/5, 128 mapas) + max-pooling (ponderada)",7,"0,710 ± 0,009","0,649 ± 0,039","0,671"
+MLP (256 ocultas) sobre TF-IDF 1-2g sin stopwords (ponderada),4,"0,764 ± 0,001","0,725 ± 0,002","0,763"

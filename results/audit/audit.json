@@ -1,0 +1,123 @@
+{
+  "n_raw_rows": 18349,
+  "n_duplicate_doi_rows": 757,
+  "n_unique_doi": 17592,
+  "excluded_by_reason": {
+    "kept": 15851,
+    "other_venue": 1609,
+    "missing_title_or_abstract": 131,
+    "non_research_item": 1
+  },
+  "excluded_by_reason_and_journal": {
+    "missing_title_or_abstract": {
+      "1": 23,
+      "2": 22,
+      "3": 30,
+      "5": 56
+    },
+    "non_research_item": {
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "5": 0
+    },
+    "other_venue": {
+      "1": 0,
+      "2": 54,
+      "3": 8,
+      "5": 1547
+    }
+  },
+  "doi_venue_by_folder": {
+    "1": {
+      "apergo": 1106
+    },
+    "2": {
+      "book": 59,
+      "neunet": 2290
+    },
+    "3": {
+      "eswa": 9611,
+      "eswax": 8
+    },
+    "5": {
+      "book": 20,
+      "other": 1,
+      "patcog": 2923,
+      "patrec": 1574
+    }
+  },
+  "n_final": 15851,
+  "final_by_journal": {
+    "1 Applied Ergonomics": 1082,
+    "2 Neural Networks": 2273,
+    "3 Expert Systems with Applications": 9581,
+    "5 Pattern Recognition": 2915
+  },
+  "year_field_differs_from_file": 7,
+  "keywords_mean_per_article": 15.886631758248692,
+  "keywords_literally_in_title_or_abstract": 0.17671211821312416,
+  "articles_without_keywords": 105,
+  "most_common_keywords": [
+    [
+      "Computer science",
+      15332
+    ],
+    [
+      "Artificial intelligence",
+      13130
+    ],
+    [
+      "Mathematics",
+      7511
+    ],
+    [
+      "Machine learning",
+      6561
+    ],
+    [
+      "Pattern recognition (psychology)",
+      5596
+    ],
+    [
+      "Data mining",
+      3728
+    ],
+    [
+      "Algorithm",
+      3509
+    ],
+    [
+      "Physics",
+      3489
+    ],
+    [
+      "Engineering",
+      3263
+    ],
+    [
+      "Philosophy",
+      3061
+    ],
+    [
+      "Biology",
+      2821
+    ],
+    [
+      "Artificial neural network",
+      2662
+    ],
+    [
+      "Operating system",
+      2616
+    ],
+    [
+      "Economics",
+      2472
+    ],
+    [
+      "Programming language",
+      2437
+    ]
+  ]
+}
