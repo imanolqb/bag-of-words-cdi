@@ -1,0 +1,21 @@
+  meanpool    seed=0 epochs=7   macroF1=0.6954 acc=0.7505
+  meanpool    seed=1 epochs=7   macroF1=0.7033 acc=0.7597
+  meanpool    seed=2 epochs=7   macroF1=0.6972 acc=0.7500
+  meanpool_w  seed=0 epochs=9   macroF1=0.6774 acc=0.7064
+  meanpool_w  seed=1 epochs=9   macroF1=0.6902 acc=0.7332
+  meanpool_w  seed=2 epochs=9   macroF1=0.6597 acc=0.6861
+  fasttext    seed=0 epochs=10  macroF1=0.7009 acc=0.7462
+  fasttext    seed=1 epochs=10  macroF1=0.7047 acc=0.7478
+  fasttext    seed=2 epochs=10  macroF1=0.7050 acc=0.7513
+  cnn         seed=0 epochs=7   macroF1=0.6069 acc=0.6198
+  cnn         seed=1 epochs=7   macroF1=0.6562 acc=0.6917
+  cnn         seed=2 epochs=7   macroF1=0.6838 acc=0.7011
+  tfidf_mlp   seed=0 epochs=4   macroF1=0.7267 acc=0.7667
+  tfidf_mlp   seed=1 epochs=4   macroF1=0.7239 acc=0.7623
+  tfidf_mlp   seed=2 epochs=4   macroF1=0.7238 acc=0.7607
+        model  macro_f1_mean  macro_f1_std  accuracy_mean  epochs_selected  seconds_total    f1_1    f1_2    f1_3    f1_5
+0    meanpool         0.6986        0.0041         0.7534                7       566.3456  0.9203  0.4616  0.8549  0.5578
+1  meanpool_w         0.6758        0.0153         0.7086                9       622.6979  0.8960  0.4632  0.8194  0.5246
+2    fasttext         0.7035        0.0022         0.7484               10       624.2213  0.9279  0.4825  0.8512  0.5524
+3         cnn         0.6490        0.0390         0.6709                7       399.0819  0.8392  0.4652  0.7744  0.5170
+4   tfidf_mlp         0.7248        0.0016         0.7633                4       404.7535  0.9503  0.5191  0.8614  0.5683

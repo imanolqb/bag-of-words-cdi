@@ -83,3 +83,6 @@ results/legacy/
 *.fdb_latexmk
 *.fls
 models/neural_*.pt
+
+# Logs de las ejecuciones (trazabilidad de las cifras)
+!results/logs/*.log

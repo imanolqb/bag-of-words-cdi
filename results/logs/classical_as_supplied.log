@@ -1,0 +1,37 @@
+[val] corpus=as_supplied train=8350 val=3825
+  bow_mnb                      best C=0.01   macroF1=0.7307
+  bow_logreg                   best C=0.03   macroF1=0.7298
+  legacy_tfidf_linsvm          best C=1.0    macroF1=0.7496
+  tfidf_cnb                    best C=0.3    macroF1=0.7123
+  tfidf_logreg                 best C=3      macroF1=0.7568
+  tfidf_linsvm                 best C=1.0    macroF1=0.7572
+  tfidf_linsvm_bal             best C=1.0    macroF1=0.7586
+  tfidf_linsvm_bal_uni         best C=0.3    macroF1=0.7498
+  tfidf_linsvm_bal_stem        best C=0.3    macroF1=0.7580
+  tfidf_linsvm_bal_nostop      best C=1.0    macroF1=0.7603
+  tfidf_linsvm_bal_concepts    best C=1.0    macroF1=0.7425
+  tfidf_linsvm_bal_nostop_offsets best C=1.0    macroF1=0.7627
+  tfidf_char_linsvm_bal        best C=0.3    macroF1=0.7557
+  fields_T                     best C=0.3    macroF1=0.6764
+  fields_A                     best C=0.3    macroF1=0.7533
+  fields_K                     best C=0.3    macroF1=0.6733
+  fields_TA                    best C=0.3    macroF1=0.7596
+  fields_TA_logreg             best C=30     macroF1=0.7591
+[test] corpus=as_supplied train=12175 test=5285
+  bow_mnb                      C=0.01   macroF1=0.6845 acc=0.6903
+  bow_logreg                   C=0.03   macroF1=0.6912 acc=0.6993
+  legacy_tfidf_linsvm          C=1.0    macroF1=0.7109 acc=0.7429
+  tfidf_cnb                    C=0.3    macroF1=0.6709 acc=0.7120
+  tfidf_logreg                 C=3.0    macroF1=0.7132 acc=0.7264
+  tfidf_linsvm                 C=1.0    macroF1=0.7103 acc=0.7466
+  tfidf_linsvm_bal             C=1.0    macroF1=0.7188 acc=0.7419
+  tfidf_linsvm_bal_nostop      C=1.0    macroF1=0.7194 acc=0.7457
+  tfidf_linsvm_bal_nostop_offsets C=1.0    macroF1=0.7176 acc=0.7336
+  tfidf_linsvm_bal_stem        C=0.3    macroF1=0.7183 acc=0.7366
+  tfidf_char_linsvm_bal        C=0.3    macroF1=0.7137 acc=0.7302
+  tfidf_linsvm_bal_concepts    C=1.0    macroF1=0.7117 acc=0.7370
+  fields_T                     C=0.3    macroF1=0.6380 acc=0.6770
+  fields_A                     C=0.3    macroF1=0.7029 acc=0.7245
+  fields_K                     C=0.3    macroF1=0.6295 acc=0.6634
+  fields_TA                    C=0.3    macroF1=0.7144 acc=0.7332
+  fields_TA_logreg             C=30.0   macroF1=0.7150 acc=0.7364

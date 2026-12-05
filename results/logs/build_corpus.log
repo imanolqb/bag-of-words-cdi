@@ -1,0 +1,18 @@
+{
+ "n_raw_rows": 18349,
+ "n_duplicate_doi_rows": 757,
+ "excluded_by_reason": {
+  "kept": 15851,
+  "other_venue": 1609,
+  "missing_title_or_abstract": 131,
+  "non_research_item": 1
+ },
+ "n_final": 15851
+}
+year        2020  2021  2022  2023  2024  Total
+journal_id                                     
+1            219   256   234   178   195   1082
+2            344   347   358   515   709   2273
+3            761  1452  1876  2145  3347   9581
+5            376   451   615   713   760   2915
+Total       1700  2506  3083  3551  5011  15851

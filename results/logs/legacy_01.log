@@ -1,0 +1,4 @@
+[OK] dataset guardado en: /home/user/bag-of-words-cdi/data/processed/dataset.csv
+[OK] reporte guardado en: /home/user/bag-of-words-cdi/data/processed/dataset_report.json
+[INFO] clases presentes: [1, 2, 3, 5]
+[INFO] filas finales: 17468 (filtradas sin title/abstract: 127)

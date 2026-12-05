@@ -1,0 +1,21 @@
+Epoch 01 | train loss 0.9427 acc 0.6118 | test loss 0.7074 acc 0.7115
+Epoch 02 | train loss 0.6361 acc 0.7415 | test loss 0.6061 acc 0.7507
+Epoch 03 | train loss 0.5449 acc 0.7774 | test loss 0.5766 acc 0.7593
+Epoch 04 | train loss 0.4863 acc 0.8047 | test loss 0.5717 acc 0.7630
+Epoch 05 | train loss 0.4318 acc 0.8304 | test loss 0.5636 acc 0.7687
+              precision    recall  f1-score   support
+
+           0       0.95      0.95      0.95       217
+           1       0.66      0.48      0.56       466
+           2       0.83      0.86      0.84      1918
+           3       0.64      0.68      0.66       893
+
+    accuracy                           0.77      3494
+   macro avg       0.77      0.74      0.75      3494
+weighted avg       0.77      0.77      0.77      3494
+
+Confusion matrix:
+ [[ 207    1    9    0]
+ [   0  224  112  130]
+ [  11   46 1645  216]
+ [   0   69  214  610]]
