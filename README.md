@@ -1,3 +1,4 @@
+<a href="https://siani.ulpgc.es" target="_blank"><img src="https://www.ulpgc.es/sites/default/files/ArchivosULPGC/identidad-corporativa/NuevoLogo/siani_rev_hc.png" alt="SIANI-ULPGC" align="right" width="516" height="150" /></a>
 # Recomendador de revistas científicas
 
 Trabajo de curso de **Ciencia de Datos en Ingeniería** (Máster SIANI, ULPGC, 2025/26).
